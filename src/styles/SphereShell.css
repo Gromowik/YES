@@ -1,0 +1,321 @@
+.sphere-shell-container {
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.sphere-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.btn-add-desire,
+.btn-add-offer {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.btn-add-desire {
+  background: #ff6b6b;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.btn-add-desire:hover {
+  background: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+}
+
+.btn-add-offer {
+  background: #4c6ef5;
+  box-shadow: 0 4px 12px rgba(76, 110, 245, 0.3);
+}
+
+.btn-add-offer:hover {
+  background: #3d5ce0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(76, 110, 245, 0.4);
+}
+
+.sphere-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.sphere-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.sphere-section h2 {
+  color: #667eea;
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.sphere-canvas {
+  position: relative;
+  background: #f9f9f9;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+
+.sphere-canvas:active {
+  cursor: grabbing;
+}
+
+.orbit {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Элементы на сфере */
+.sphere-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  user-select: none;
+  transition: all 0.1s ease;
+}
+
+.sphere-item:active {
+  cursor: grabbing;
+}
+
+.sphere-item:hover .item-circle::after {
+  opacity: 1;
+}
+
+.item-circle {
+  .item-label {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    opacity: 0.95;
+    transition: opacity 0.2s ease;
+  }
+
+  .item-label.desire::before {
+    content: '💭 ';
+  }
+
+  .item-label.offer::before {
+    content: '🎁 ';
+  }
+
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.item-circle::after {
+  content: 'EDIT';
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.item-circle.desire {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+}
+
+.item-circle.desire:hover {
+  transform: scale(1.15);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+}
+
+.item-circle.offer {
+  background: linear-gradient(135deg, #4c6ef5 0%, #6c8fff 100%);
+}
+
+.item-circle.offer:hover {
+  transform: scale(1.15);
+  box-shadow: 0 6px 16px rgba(76, 110, 245, 0.4);
+}
+
+.item-name {
+  font-size: 1.2rem;
+}
+
+.item-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  background: #ff4444;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.sphere-item:hover .item-remove {
+  opacity: 1;
+}
+
+.item-remove:hover {
+  background: #cc0000;
+  transform: scale(1.2);
+}
+
+/* Диполь на визуализации */
+.dipole-visual {
+  position: absolute;
+  z-index: 10;
+}
+
+/* Реализованные диполи */
+.realized-container {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.empty-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.realized-dipoles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.realized-dipole-card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f0f4ff 0%, #ffe0f0 100%);
+  border-radius: 8px;
+  border-left: 4px solid #764ba2;
+  align-items: center;
+}
+
+.realized-item {
+  padding: 0.75rem;
+  background: white;
+  border-radius: 6px;
+}
+
+.realized-item strong {
+  color: #667eea;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.realized-item p {
+  color: #666;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.realized-arrow {
+  color: #764ba2;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .sphere-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .sphere-canvas {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sphere-shell-container {
+    padding: 1rem;
+  }
+
+  .sphere-controls {
+    flex-direction: column;
+  }
+
+  .sphere-section {
+    padding: 1rem;
+  }
+
+  .sphere-canvas {
+    height: 350px;
+  }
+
+  .item-circle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .item-name {
+    font-size: 1rem;
+  }
+}
